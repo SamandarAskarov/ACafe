@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A-Cafe — Taste the Comfort | Tashkent</title>
+  <meta name="description" content="A-Cafe in Tashkent — cozy atmosphere, delicious food. Yashnobod district, Mahtumquli 122. Open 08:00 – 02:00.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f8f8ff',
+            accent: {
+              start: '#f97316',
+              end: '#dc2626',
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease-out forwards',
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background-color: #f8f8ff; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .gradient-accent { background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #dc2626 100%); }
+    .gradient-text { background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glow-dot { box-shadow: 0 0 12px rgba(249, 115, 22, 0.6); }
+    .card-hover { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12); }
+    .btn-primary { background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4); }
+    .section-reveal { opacity: 0; transform: translateY(32px); }
+    .section-reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .star-rating { color: #fbbf24; }
+  </style>
+</head>
+<body class="text-gray-800 antialiased overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-gray-200/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="flex justify-between items-center h-16 md:h-20">
+        <a href="#hero" class="font-display text-xl md:text-2xl font-semibold gradient-text">A-Cafe</a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="text-gray-600 hover:text-orange-500 transition">About</a>
+          <a href="#menu" class="text-gray-600 hover:text-orange-500 transition">Menu</a>
+          <a href="#gallery" class="text-gray-600 hover:text-orange-500 transition">Gallery</a>
+          <a href="#reviews" class="text-gray-600 hover:text-orange-500 transition">Reviews</a>
+          <a href="#location" class="text-gray-600 hover:text-orange-500 transition">Location</a>
+          <a href="#contact" class="text-gray-600 hover:text-orange-500 transition">Contact</a>
+        </div>
+        <button type="button" id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="tel:+998991110990" class="text-sm font-medium text-orange-600 hover:text-orange-700 hidden md:inline">Call</a>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 shadow-lg py-4 px-4">
+        <a href="#about" class="block py-2 text-gray-600 hover:text-orange-500">About</a>
+        <a href="#menu" class="block py-2 text-gray-600 hover:text-orange-500">Menu</a>
+        <a href="#gallery" class="block py-2 text-gray-600 hover:text-orange-500">Gallery</a>
+        <a href="#reviews" class="block py-2 text-gray-600 hover:text-orange-500">Reviews</a>
+        <a href="#location" class="block py-2 text-gray-600 hover:text-orange-500">Location</a>
+        <a href="#contact" class="block py-2 text-gray-600 hover:text-orange-500">Contact</a>
+        <a href="tel:+998991110990" class="block py-2 text-orange-600 font-medium">Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero" class="min-h-screen flex items-center pt-16 md:pt-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-16">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 shadow-sm border border-orange-100 mb-6">
+            <span class="w-2 h-2 rounded-full bg-orange-500 glow-dot animate-pulse"></span>
+            <span class="text-sm font-medium text-gray-700">4.9 Rating • 575 Reviews</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-gray-900 leading-tight mb-6">
+            A-Cafe — <span class="gradient-text">Taste the Comfort</span>
+          </h1>
+          <p class="text-lg text-gray-600 max-w-xl mb-8 leading-relaxed">
+            A cozy spot in the heart of Yashnobod where great food meets warm atmosphere. Perfect for breakfast, lunch, or late-night gatherings with friends.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#menu" class="btn-primary inline-flex items-center px-6 py-3 rounded-xl text-white font-medium">
+              View Menu
+            </a>
+            <a href="https://www.google.com/maps/search/Tashkent+Mahtumquli+122" target="_blank" rel="noopener" class="inline-flex items-center px-6 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-medium hover:border-orange-400 hover:text-orange-600 transition">
+              Get Directions
+            </a>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-h-[500px] lg:max-h-[600px]">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="A-Cafe interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT CAFE -->
+  <section id="about" class="py-20 md:py-28 bg-white/50 section-reveal">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">Our Story</span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2 mb-6">About A-Cafe</h2>
+      <p class="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
+        A-Cafe is more than a place to eat — it's where friends meet, ideas flow, and every dish is made with care. Nestled in Tashkent's Yashnobod district, we offer a cozy atmosphere, a diverse menu from hearty soups to wood-fired pizzas, and a welcoming space for both quick coffee breaks and long conversations. Whether you're here for a morning Americano or a late dinner, we're open from 08:00 until 02:00 to welcome you.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. POPULAR MENU -->
+  <section id="menu" class="py-20 md:py-28 bg-cream section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">What we serve</span>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2">Popular Menu</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <!-- Menu items with images -->
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" alt="Borsh" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Borsh</h3>
+            <p class="text-orange-600 font-medium mt-1">53 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f2d26?w=400&q=80" alt="Chicken Soup with Noodles" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Chicken Soup with Noodles</h3>
+            <p class="text-orange-600 font-medium mt-1">44 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pepperoni Pizza" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Pepperoni Pizza (24cm)</h3>
+            <p class="text-orange-600 font-medium mt-1">74 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&q=80" alt="Adjarian Khachapuri" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Adjarian Khachapuri</h3>
+            <p class="text-orange-600 font-medium mt-1">69 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&q=80" alt="Megrelian Khachapuri" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Megrelian Khachapuri</h3>
+            <p class="text-orange-600 font-medium mt-1">66 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Juicy Burger Lucy" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Juicy Burger "Lucy"</h3>
+            <p class="text-orange-600 font-medium mt-1">99 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80" alt="Fried Rice" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Fried Rice</h3>
+            <p class="text-orange-600 font-medium mt-1">28 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=400&q=80" alt="Mashed Potatoes" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Mashed Potatoes</h3>
+            <p class="text-orange-600 font-medium mt-1">24 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80" alt="Coca Cola" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Coca Cola</h3>
+            <p class="text-orange-600 font-medium mt-1">25 000 so'm</p>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80" alt="Americano" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4">
+            <h3 class="font-display font-semibold text-gray-900">Americano</h3>
+            <p class="text-orange-600 font-medium mt-1">25 000 so'm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALLERY -->
+  <section id="gallery" class="py-20 md:py-28 bg-white/50 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">Moments</span>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2">Gallery</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Cafe interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Food" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=500&q=80" alt="Cafe space" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Dishes" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square col-span-2 md:col-span-1">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Restaurant" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-md aspect-square">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80" alt="Dining" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. REVIEWS -->
+  <section id="reviews" class="py-20 md:py-28 bg-cream section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">Testimonials</span>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2">What Guests Say</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 shadow-md card-hover">
+          <div class="star-rating flex gap-0.5 text-xl mb-4">★★★★★</div>
+          <p class="text-gray-600 leading-relaxed">Great cozy place to meet friends and colleagues. Menu is diverse and food tastes amazing.</p>
+          <p class="text-gray-500 text-sm mt-4 font-medium">— Guest</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-md card-hover">
+          <div class="star-rating flex gap-0.5 text-xl mb-4">★★★★★</div>
+          <p class="text-gray-600 leading-relaxed">Perfect spot in Yashnobod. Coffee is always fresh, and the khachapuri is to die for. Will come again!</p>
+          <p class="text-gray-500 text-sm mt-4 font-medium">— Regular customer</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-md card-hover">
+          <div class="star-rating flex gap-0.5 text-xl mb-4">★★★★★</div>
+          <p class="text-gray-600 leading-relaxed">Love the atmosphere and opening hours. Ideal for late dinners and weekend brunches with the family.</p>
+          <p class="text-gray-500 text-sm mt-4 font-medium">— Local visitor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LOCATION -->
+  <section id="location" class="py-20 md:py-28 bg-white/50 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">Find us</span>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2">Location</h2>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-xl aspect-video max-h-[400px] bg-gray-200">
+        <iframe src="https://maps.google.com/maps?q=Mahtumquli+122,+Tashkent,+Uzbekistan&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="A-Cafe location"></iframe>
+      </div>
+      <p class="text-center text-gray-600 mt-4">Tashkent, Yashnobod district, Mahtumquli street 122</p>
+      <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <a href="https://www.google.com/maps/search/Tashkent+Mahtumquli+122" target="_blank" rel="noopener" class="btn-primary inline-flex items-center px-6 py-3 rounded-xl text-white font-medium">
+          Open in Google Maps
+        </a>
+        <a href="tel:+998991110990" class="inline-flex items-center px-6 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-medium hover:border-orange-400 hover:text-orange-600 transition">
+          Call cafe
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section id="contact" class="py-20 md:py-28 bg-cream section-reveal">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-sm font-medium text-orange-600 uppercase tracking-wider">Get in touch</span>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 mt-2">Contact</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <div class="space-y-6">
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Phone</p>
+              <a href="tel:+998991110990" class="text-lg text-gray-800 hover:text-orange-600 transition">+998 99 111 09 90</a>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Address</p>
+              <p class="text-gray-800">Tashkent, Yashnobod district, Mahtumquli street 122</p>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Opening hours</p>
+              <p class="text-gray-800">08:00 – 02:00</p>
+            </div>
+          </div>
+        </div>
+        <form class="bg-white rounded-2xl p-6 md:p-8 shadow-md space-y-4" id="contact-form">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition">
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition">
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-medium">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="text-center md:text-left">
+          <p class="font-display text-2xl font-semibold text-white">A-Cafe</p>
+          <p class="mt-2"><a href="tel:+998991110990" class="hover:text-orange-400 transition">+998 99 111 09 90</a></p>
+          <p class="mt-1">Tashkent, Yashnobod, Mahtumquli 122</p>
+        </div>
+        <div class="flex gap-6">
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition" aria-label="Instagram">IG</a>
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition" aria-label="Facebook">FB</a>
+          <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 text-sm mt-8">© A-Cafe. Taste the Comfort.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const revealSections = document.querySelectorAll('.section-reveal');
+    const revealOnScroll = () => {
+      revealSections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if (top < windowHeight - 100) section.classList.add('visible');
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Contact form submit (demo — no backend)
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your message has been received. We will get back to you soon.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
